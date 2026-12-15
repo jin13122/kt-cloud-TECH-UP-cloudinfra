@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kt cloud 클라우드 인프라 | kt cloud TECH UP</title>
+  <title>kt cloud 클라우드 인프라 - 7회차 | kt cloud TECH UP</title>
   <meta name="description" content="확장성과 안정성을 구축하는 인프라 전문가 과정 (단독오픈!) - kt cloud TECH UP 클라우드 인프라 교육 안내 및 상담 신청" />
   <!-- Pretendard & Plus Jakarta Sans Web Font -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -481,59 +481,67 @@
 
     <!-- 단계별 학습 설계로 탄탄하게 쌓는 커리큘럼 (17개 모듈 + 3회 팀 프로젝트) -->
     <section id="curriculum" class="py-16 sm:py-24 bg-gradient-to-b from-[#f3f6ff] via-[#eef3ff] to-[#e9f1ff] border-b border-blue-100/80">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="text-center max-w-2xl mx-auto mb-10 reveal">
           <p class="text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">CURRICULUM</p>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
             단계별 학습 설계로 탄탄하게 쌓는 <span class="text-blue-600">커리큘럼</span>
           </h2>
           <p class="text-slate-600 text-sm sm:text-base font-medium">
-            기초 인프라부터 클라우드 네이티브, 멀티 클라우드, 3회 실무 프로젝트까지 총 17단계 모듈
+            각 과정을 클릭하면 상세 커리큘럼 내용을 확인하실 수 있습니다.
           </p>
         </div>
 
-        <!-- 커리큘럼 필터 탭 -->
-        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-8 reveal">
-          <button type="button" onclick="filterCurriculum('all')" data-curr-tab="all" class="curr-tab shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-blue-600 text-white shadow-md shadow-blue-500/20">전체 (17모듈 + 프로젝트)</button>
-          <button type="button" onclick="filterCurriculum('base')" data-curr-tab="base" class="curr-tab shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-white/90 text-slate-600 border border-blue-100 hover:border-blue-300">01~05. 인프라 기초 &amp; 데이터</button>
-          <button type="button" onclick="filterCurriculum('native')" data-curr-tab="native" class="curr-tab shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-white/90 text-slate-600 border border-blue-100 hover:border-blue-300">06~09. K8s · MLOps · IaC</button>
-          <button type="button" onclick="filterCurriculum('cloud')" data-curr-tab="cloud" class="curr-tab shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-white/90 text-slate-600 border border-blue-100 hover:border-blue-300">10~17. 멀티클라우드 &amp; DevOps</button>
-          <button type="button" onclick="filterCurriculum('teamproj')" data-curr-tab="teamproj" class="curr-tab shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-white/90 text-slate-600 border border-blue-100 hover:border-blue-300">3회 팀 프로젝트 주제</button>
-        </div>
-
-        <!-- 17개 커리큘럼 그리드 -->
-        <div id="curriculum-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 17개 커리큘럼 아코디언 그리드 -->
+        <div id="curriculum-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
           <!-- 동적 렌더링 -->
         </div>
 
-        <!-- 3회 팀 프로젝트 상세 주제 -->
-        <div id="team-projects-box" class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
-          <div class="bg-white/95 rounded-3xl p-6 border border-blue-200/80 shadow-sm">
-            <span class="inline-block text-xs font-extrabold text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-3">기본 프로젝트 팀 주제</span>
-            <ul class="space-y-2 text-sm font-semibold text-slate-700">
-              <li>• 클라우드 인프라 자동화 및 최적화 구축</li>
-              <li>• 가상화 기반 리소스 관리 시스템 구축</li>
-              <li>• 클라우드 데이터 백업 및 복구 시스템 구현</li>
-              <li>• 자율 주제: 개인 맞춤 클라우드 보안 솔루션 구현</li>
-            </ul>
+        <!-- 3회 팀 프로젝트 상세 주제 (클릭 아코디언) -->
+        <div id="team-projects-box" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 items-start reveal">
+          <div class="bg-white/95 rounded-2xl border border-blue-200/80 shadow-sm overflow-hidden">
+            <button type="button" onclick="toggleTeamProject(0)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-blue-50/40 transition">
+              <span class="text-sm sm:text-base font-extrabold text-blue-600">기본 프로젝트 팀 주제</span>
+              <i data-lucide="chevron-down" id="tp-icon-0" class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="tp-body-0" class="hidden px-5 pb-5 pt-2 border-t border-slate-100">
+              <ul class="space-y-2 text-sm font-semibold text-slate-700">
+                <li>• 클라우드 인프라 자동화 및 최적화 구축</li>
+                <li>• 가상화 기반 리소스 관리 시스템 구축</li>
+                <li>• 클라우드 데이터 백업 및 복구 시스템 구현</li>
+                <li>• 자율 주제: 개인 맞춤 클라우드 보안 솔루션 구현</li>
+              </ul>
+            </div>
           </div>
-          <div class="bg-white/95 rounded-3xl p-6 border border-indigo-200/80 shadow-sm">
-            <span class="inline-block text-xs font-extrabold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-3">심화 프로젝트 팀 주제</span>
-            <ul class="space-y-2 text-sm font-semibold text-slate-700">
-              <li>• 하이브리드 클라우드 통합 운영 및 최적화 구축</li>
-              <li>• 클라우드 보안 강화 및 비용 효율화 솔루션 구현</li>
-              <li>• 자동화 기반 클라우드 모니터링 및 예측 유지보수 시스템 구축</li>
-              <li>• 자율 주제: 팀별 클라우드 인프라 혁신 구현</li>
-            </ul>
+
+          <div class="bg-white/95 rounded-2xl border border-indigo-200/80 shadow-sm overflow-hidden">
+            <button type="button" onclick="toggleTeamProject(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-indigo-50/40 transition">
+              <span class="text-sm sm:text-base font-extrabold text-indigo-600">심화 프로젝트 팀 주제</span>
+              <i data-lucide="chevron-down" id="tp-icon-1" class="w-5 h-5 text-indigo-600 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="tp-body-1" class="hidden px-5 pb-5 pt-2 border-t border-slate-100">
+              <ul class="space-y-2 text-sm font-semibold text-slate-700">
+                <li>• 하이브리드 클라우드 통합 운영 및 최적화 구축</li>
+                <li>• 클라우드 보안 강화 및 비용 효율화 솔루션 구현</li>
+                <li>• 자동화 기반 클라우드 모니터링 및 예측 유지보수 시스템 구축</li>
+                <li>• 자율 주제: 팀별 클라우드 인프라 혁신 구현</li>
+              </ul>
+            </div>
           </div>
-          <div class="bg-white/95 rounded-3xl p-6 border border-emerald-200/80 shadow-sm">
-            <span class="inline-block text-xs font-extrabold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full mb-3">실무 통합 프로젝트 팀 주제</span>
-            <ul class="space-y-2 text-sm font-semibold text-slate-700">
-              <li>• 글로벌 클라우드 인프라 통합 관리 및 운영 구축</li>
-              <li>• AI 기반 클라우드 리소스 최적화 및 예측 분석 시스템 구현</li>
-              <li>• Terraform을 활용한 클라우드 인프라 표준화 및 자동화 구축</li>
-              <li>• 자율 주제: 팀별 클라우드 비용 관리 및 성능 최적화 구현</li>
-            </ul>
+
+          <div class="bg-white/95 rounded-2xl border border-emerald-200/80 shadow-sm overflow-hidden">
+            <button type="button" onclick="toggleTeamProject(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-emerald-50/40 transition">
+              <span class="text-sm sm:text-base font-extrabold text-emerald-600">실무 통합 프로젝트 팀 주제</span>
+              <i data-lucide="chevron-down" id="tp-icon-2" class="w-5 h-5 text-emerald-600 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="tp-body-2" class="hidden px-5 pb-5 pt-2 border-t border-slate-100">
+              <ul class="space-y-2 text-sm font-semibold text-slate-700">
+                <li>• 글로벌 클라우드 인프라 통합 관리 및 운영 구축</li>
+                <li>• AI 기반 클라우드 리소스 최적화 및 예측 분석 시스템 구현</li>
+                <li>• Terraform을 활용한 클라우드 인프라 표준화 및 자동화 구축</li>
+                <li>• 자율 주제: 팀별 클라우드 비용 관리 및 성능 최적화 구현</li>
+              </ul>
+            </div>
           </div>
         </div>
         <p class="text-xs text-slate-500 mt-4 text-center">※ 토이프로젝트는 강의 시간중 오후 시간을 할애하여 2~3일 만에 완성함.</p>
@@ -1241,59 +1249,38 @@
     ];
 
     const currGrid = document.getElementById('curriculum-grid');
-    curriculumModules.forEach((mod) => {
+    curriculumModules.forEach((mod, idx) => {
       const card = document.createElement('div');
-      card.dataset.currGroup = mod.group;
-      card.className = 'curr-card bg-white/95 rounded-3xl p-6 border border-blue-100/90 shadow-sm bento-card reveal flex flex-col justify-between';
+      card.className = 'curr-card bg-white/95 rounded-2xl border border-blue-100/90 shadow-sm overflow-hidden reveal';
       const listHtml = mod.items.map(item => `<li class="text-xs sm:text-sm text-slate-700 font-medium flex items-start gap-2"><span class="text-blue-600 font-bold">-</span><span>${item}</span></li>`).join('');
       card.innerHTML = `
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-sm font-extrabold text-blue-600 tabular-nums">${mod.num}</span>
+        <button type="button" onclick="toggleCurriculumItem(${idx})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-blue-50/40 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-sm font-extrabold text-blue-600 tabular-nums shrink-0">${mod.num}</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug truncate">${mod.title}</h3>
           </div>
-          <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 leading-snug">${mod.title}</h3>
-          <p class="text-xs font-semibold text-slate-500 mb-4 pb-3 border-b border-slate-100">${mod.subtitle}</p>
+          <i data-lucide="chevron-down" id="curr-icon-${idx}" class="w-5 h-5 text-blue-600 shrink-0 transition-transform duration-200"></i>
+        </button>
+        <div id="curr-body-${idx}" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 bg-slate-50/50">
+          <p class="text-xs font-semibold text-slate-500 mb-3">${mod.subtitle}</p>
           <ul class="space-y-1.5">${listHtml}</ul>
         </div>
       `;
       currGrid.appendChild(card);
     });
 
-    function filterCurriculum(group) {
-      const tabs = document.querySelectorAll('.curr-tab');
-      const cards = document.querySelectorAll('.curr-card');
-      const projBox = document.getElementById('team-projects-box');
+    function toggleCurriculumItem(idx) {
+      const body = document.getElementById(`curr-body-${idx}`);
+      const icon = document.getElementById(`curr-icon-${idx}`);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
 
-      tabs.forEach((btn) => {
-        if (btn.dataset.currTab === group) {
-          btn.className = 'curr-tab shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-blue-600 text-white shadow-md shadow-blue-500/20';
-        } else {
-          btn.className = 'curr-tab shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-white/90 text-slate-600 border border-blue-100 hover:border-blue-300';
-        }
-      });
-
-      if (group === 'teamproj') {
-        currGrid.classList.add('hidden');
-        projBox.classList.remove('hidden');
-        projBox.classList.add('active');
-        return;
-      }
-
-      currGrid.classList.remove('hidden');
-      if (group === 'all') {
-        projBox.classList.remove('hidden');
-      } else {
-        projBox.classList.add('hidden');
-      }
-
-      cards.forEach((card) => {
-        if (group === 'all' || card.dataset.currGroup === group) {
-          card.classList.remove('hidden');
-          card.classList.add('active');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
+    function toggleTeamProject(idx) {
+      const body = document.getElementById(`tp-body-${idx}`);
+      const icon = document.getElementById(`tp-icon-${idx}`);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
     }
 
     // 2. 공식 홈페이지 FAQ 렌더링
